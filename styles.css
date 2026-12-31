@@ -1,0 +1,79 @@
+:root {
+  --ink: #14181d;
+  --muted: #5b6672;
+  --line: #d7dde3;
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --accent: #0f4c3a;
+  --accent-soft: #e6efe9;
+  --warn: #8a4b00;
+  --warn-soft: #fdf1e0;
+  --danger: #8c1d1d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 "Helvetica Neue", Arial, sans-serif;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.site-head { border-bottom: 1px solid var(--line); background: var(--card); padding: 36px 0 28px; }
+.site-head h1 { font-size: 40px; line-height: 1.1; margin: 6px 0 10px; letter-spacing: -0.02em; }
+.kicker { margin: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; color: var(--muted); }
+.lede { font-size: 19px; max-width: 46em; margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 14px; max-width: 52em; margin: 0; }
+
+main { padding: 28px 0 10px; }
+section { margin-bottom: 34px; }
+h2 { font-size: 22px; margin: 0 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 16px; margin: 0 0 10px; }
+
+#book-status { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; margin: 0 0 18px; font-size: 15px; }
+
+.table-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; padding: 10px 12px; color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f6f7f8; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr.low { background: var(--warn-soft); }
+tbody tr:last-child td { border-bottom: none; }
+select { font: inherit; padding: 3px 4px; border: 1px solid var(--line); background: #fff; border-radius: 3px; }
+
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+@media (max-width: 760px) { .panels { grid-template-columns: 1fr; } }
+.panel { background: var(--card); border: 1px solid var(--line); padding: 16px; }
+.totals th, .totals td { border-bottom: 1px solid var(--line); font-size: 14px; }
+.totals tr.sum th, .totals tr.sum td { border-bottom: none; font-size: 15px; padding-top: 10px; }
+
+.checks { list-style: none; margin: 0; padding: 0; }
+.check { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid var(--line); font-size: 14px; }
+.check:last-child { border-bottom: none; }
+.check strong { display: block; font-weight: 600; }
+.check span { color: var(--muted); }
+.check::before { position: absolute; left: 0; top: 8px; font-size: 14px; }
+.check.ok::before { content: "✓"; color: var(--accent); }
+.check.attention::before { content: "!"; color: var(--warn); font-weight: 700; }
+
+.add-form { display: grid; gap: 8px; }
+.add-form label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+.add-form input, .add-form select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+button { font: inherit; padding: 8px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 3px; cursor: pointer; }
+button:hover { filter: brightness(1.08); }
+button:disabled { background: #c8cdd2; border-color: #c8cdd2; cursor: not-allowed; }
+button.danger { background: #fff; color: var(--danger); border-color: var(--danger); }
+button.danger:disabled { color: var(--muted); border-color: var(--line); background: #fff; }
+
+.assistant { background: var(--card); border: 1px solid var(--line); padding: 20px; }
+.assistant-note { color: var(--muted); font-size: 13px; max-width: 52em; }
+#assistant-status { font-size: 14px; color: var(--muted); }
+
+.how p { max-width: 60em; }
+.how a { color: var(--accent); }
+
+.site-foot { border-top: 1px solid var(--line); padding: 18px 0 40px; color: var(--muted); font-size: 13px; }

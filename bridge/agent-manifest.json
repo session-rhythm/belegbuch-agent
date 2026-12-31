@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "belegbuch"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

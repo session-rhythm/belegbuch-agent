@@ -1,0 +1,82 @@
+{
+  "brand": "Belegbuch Assistant",
+  "networks": [
+    {
+      "name": "belegbuch",
+      "front_man": "bookkeeper",
+      "hocon": "./belegbuch.network.json",
+      "description": "Ask the Belegbuch cash book what it says, book a receipt, add one by hand, or close the year.",
+      "tags": [
+        "agentified-website",
+        "bookkeeping",
+        "swiss-associations"
+      ],
+      "sample_queries": [
+        "What is the total for Verpflegung this year?",
+        "Which checks are still open?",
+        "Book receipt r09 to Material.",
+        "Add a receipt: 20 November, Landi Ballwil, 34.20, Verpflegung.",
+        "Close the year.",
+        "Scan this paper receipt for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "belegbuch",
+    "front_man": "bookkeeper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "belegbuch",
+        "front_man": "bookkeeper",
+        "aliases": [
+          "belegbuch",
+          "bookkeeper"
+        ],
+        "url": "belegbuch"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ledger",
+      "set_category",
+      "add_receipt",
+      "close_period"
+    ]
+  }
+}

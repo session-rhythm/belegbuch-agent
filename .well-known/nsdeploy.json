@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "belegbuch",
+      "front_man": "bookkeeper",
+      "aliases": [
+        "belegbuch",
+        "bookkeeper"
+      ],
+      "url": "belegbuch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

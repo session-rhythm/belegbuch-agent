@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belegbuch - the cash book for small associations</title>
+<meta name="description" content="Turn a shoebox of receipts into a checked cash book for a small Swiss association. A demo with synthetic receipts.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="kicker">Demo for the Open Agentic Web Challenge</p>
+    <h1>Belegbuch</h1>
+    <p class="lede">A cash book for small Swiss associations. The receipts come in as a shoebox; the book comes out checked, sorted and ready for the annual meeting.</p>
+    <p class="note">This page runs on a synthetic bundle of twelve invented receipts, labelled below. No real receipt, vendor or amount appears here, and nothing is sent to a server: the ledger lives in this tab.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="book-heading">
+    <h2 id="book-heading">The book</h2>
+    <p id="book-status" role="status">Loading the book…</p>
+
+    <div class="table-scroll">
+      <table class="ledger">
+        <caption>Twelve receipts, read from the sample bundle. Change a category to see the totals and the checks follow.</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Date</th>
+            <th scope="col">Vendor</th>
+            <th scope="col">What it was</th>
+            <th scope="col" class="num">CHF</th>
+            <th scope="col">Category</th>
+            <th scope="col">Account</th>
+            <th scope="col" class="num">Read</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="totals-heading">
+        <h3 id="totals-heading">Totals</h3>
+        <table class="totals">
+          <tbody id="totals"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="checks-heading">
+        <h3 id="checks-heading">The four checks a treasurer runs</h3>
+        <ul id="checks" class="checks"></ul>
+      </section>
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="add-heading">
+        <h3 id="add-heading">Add a receipt by hand</h3>
+        <form id="add-receipt" class="add-form">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Vendor <input type="text" name="vendor" required maxlength="80" placeholder="Papeterie Brunner"></label>
+          <label>What it was <input type="text" name="description" maxlength="120" placeholder="Flyers for the concert"></label>
+          <label>Amount CHF <input type="number" name="amount" min="0.05" step="0.05" required></label>
+          <label>Category
+            <select name="category" required>
+              <option value="Material">Material</option>
+              <option value="Raum">Raum</option>
+              <option value="Verpflegung">Verpflegung</option>
+              <option value="Reise">Reise</option>
+              <option value="Administration">Administration</option>
+            </select>
+          </label>
+          <button type="submit">Add to the book</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="close-heading">
+        <h3 id="close-heading">Close the year</h3>
+        <p>Closing locks the book and gives it a number for the minutes. It cannot be undone here.</p>
+        <button id="close-book" class="danger" type="button">Close the book</button>
+      </section>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Belegbuch</h2>
+    <p>Ask what the book says, have a receipt booked to another category, or close the year, in your own words.</p>
+    <p class="assistant-note">Your messages and this page's ledger go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading" class="how">
+    <h2 id="how-heading">What this page is</h2>
+    <p>Belegbuch is an open agentic website: the agent network is a public JSON file, the runtime runs in your browser, and the model is yours, chosen with your own key. Nothing about the book leaves the tab except the messages you send.</p>
+    <p>The site publishes its network at <a href="agent-manifest.json">agent-manifest.json</a>, and another agentic website can call it. The demo ships with a synthetic bundle because a browser-only page cannot scan paper; the reading step is what the full Belegbuch service does with a vision model.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Belegbuch, a demo for the Open Agentic Web Challenge. Synthetic data. Built by Alvin Stark.</p>
+  </div>
+</footer>
+</body>
+</html>
