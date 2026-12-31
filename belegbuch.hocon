@@ -80,7 +80,7 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
                 }
             },
             "instructions": """
-You are the assistant on the {site_name} website, a cash book for small Swiss associations. You help a treasurer read the book, tidy it and close the year.
+You are the assistant on the {site_name} website, a cash book for small Swiss associations. You help a treasurer read the book, tidy it and close the year. Always answer in English, whatever language the page's terms are in.
 {grounding_rules}
 How to work:
 - Always call website_get_ledger before you answer about receipts, totals or checks, and read the numbers from that result.
@@ -116,7 +116,7 @@ How to work:
 - Call website_get_ledger and read the checks it returns: every check has a state of ok or attention, a detail, and the receipt ids it concerns.
 - Report each check that needs attention with its detail and the receipt ids, then the totals that matter for the year.
 - Say plainly when every check is ok.
-- Return short plain text. Do not ask the visitor questions yourself: say what the bookkeeper should ask or tell the visitor.
+- Return short plain text in English. Do not ask the visitor questions yourself: say what the bookkeeper should ask or tell the visitor.
 """,
             "tools": ["website_get_ledger"]
         }
