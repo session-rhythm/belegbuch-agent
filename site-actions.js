@@ -4,7 +4,7 @@
 //
 // Every action wraps a method on the page object, so the assistant and the page's own
 // buttons share one set of rules.
-import { App, CATEGORIES, SIGNATURE_THRESHOLD } from "./app.js";
+import { App, CATEGORIES, SIGNATURE_THRESHOLD, refresh } from "./app.js";
 
 /**
  * Describes the book's operations as actions the agents can call.
@@ -83,7 +83,11 @@ class SiteActions {
    * @return {Object} The updated book, or the site's refusal.
    */
   static setCategory(args) {
-    return App.page.setCategory(args.id, args.category);
+    const result = App.page.setCategory(args.id, args.category);
+    if (result.ok !== false) {
+      refresh();
+    }
+    return result;
   }
 
   /**
@@ -141,7 +145,11 @@ class SiteActions {
    * @return {Object} The updated book, or the site's refusal.
    */
   static addReceipt(args) {
-    return App.page.addReceipt(args);
+    const result = App.page.addReceipt(args);
+    if (result.ok !== false) {
+      refresh();
+    }
+    return result;
   }
 
   /**
@@ -177,7 +185,11 @@ class SiteActions {
    * @return {Object} The closing receipt, or the site's refusal.
    */
   static closePeriod(args) {
-    return App.page.closePeriod(args);
+    const result = App.page.closePeriod(args);
+    if (result.ok !== false) {
+      refresh();
+    }
+    return result;
   }
 }
 

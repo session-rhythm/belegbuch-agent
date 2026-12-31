@@ -393,6 +393,16 @@ function wire() {
   });
 }
 
+/**
+ * Redraw the page from the page object. The assistant's actions change the same state
+ * the page shows, so they call this after a change.
+ */
+export function refresh() {
+  if (typeof document !== "undefined" && document.querySelector("#ledger-body")) {
+    render();
+  }
+}
+
 if (typeof document !== "undefined" && document.querySelector("#ledger-body")) {
   wire();
   render();
